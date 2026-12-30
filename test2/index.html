@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TasteHub – Good Food, Great Mood</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Icons: defined once, reused anywhere with <svg><use href="#name"/></svg> -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="hat" viewBox="0 0 24 24"><path d="M6 14a4 4 0 0 1-1-7.7A5 5 0 0 1 12 3a5 5 0 0 1 7 3.3A4 4 0 0 1 18 14v6H6z"/><path d="M6 17h12"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.8L18.2 22 12 18l-6.2 4 1.6-7.6L2 9.6 9 9z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="bike" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h5l3-8h3M9 9h3"/></symbol>
+  <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C5 9 10 4 20 4c0 10-5 15-15 15zM5 19l8-8"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8C6.9 7.4 5.5 8.3 4.7 9.7c-1.700 2.900-.4 7.200 1.200 9.500.8 1.100 1.700 2.400 2.900 2.400 1.200 0 1.600-.8 3-.8s1.800.8 3 .7c1.300 0 2.100-1.100 2.800-2.300.9-1.300 1.200-2.500 1.300-2.600-.1 0-2.500-1-2.500-4zM14.200 5.700c.6-.8 1.100-1.800.9-2.900-.9 0-2 .6-2.700 1.400-.6.700-1.100 1.800-.9 2.800 1 .1 2-.5 2.700-1.300z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z"/></symbol>
+  <symbol id="fb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M13 21v-8h3M13 13h-2m2 0V10a2 2 0 0 1 2-2h1"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/></symbol>
+  <symbol id="yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></symbol>
+  <symbol id="tw" viewBox="0 0 24 24"><path d="M22 5.8a8 8 0 0 1-2.4.7 4 4 0 0 0 1.8-2.300 8 8 0 0 1-2.600 1 4 4 0 0 0-7 3.700A11.500 11.500 0 0 1 3.500 4.700a4 4 0 0 0 1.200 5.400 4 4 0 0 1-1.800-.5 4 4 0 0 0 3.200 4 4 4 0 0 1-1.800.1 4 4 0 0 0 3.800 2.800A8 8 0 0 1 2 18.200 11.500 11.500 0 0 0 8.300 20c7.500 0 11.700-6.300 11.500-12A8 8 0 0 0 22 5.800z"/></symbol>
+  <symbol id="in" viewBox="0 0 24 24"><path d="M6 9v11M6 4v.5M11 20v-7a3 3 0 0 1 6 0v7M11 9v11"/></symbol>
+</svg>
+
+<div class="page">
+
+  <!-- ============ HERO + NAVBAR ============ -->
+  <header class="hero" id="home">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1400&q=80" alt="Chicken biryani in a dark bowl">
+
+    <nav class="navbar">
+      <a class="brand" href="#home"><svg><use href="#hat"/></svg>Taste<b>Hub</b></a>
+
+      <div class="nav-links">
+        <a class="active" href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Blog</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="nav-right">
+        <svg class="icon-lg"><use href="#search"/></svg>
+        <span class="pill"><svg><use href="#pin"/></svg>Jaipur<svg><use href="#down"/></svg></span>
+        <span class="cart"><svg class="icon-lg"><use href="#cart"/></svg><i>3</i></span>
+        <a class="btn btn-outline" href="#">Login</a>
+        <a class="btn" href="#">Sign Up</a>
+      </div>
+    </nav>
+
+    <div class="hero-text">
+      <p class="eyebrow"><span class="orange">DELICIOUS FOOD</span> FOR A BETTER YOU</p>
+      <h1>Good Food<br>Great <span class="orange">Mood</span></h1>
+      <p>Fresh ingredients. Delicious flavors.<br>Delivered with love.</p>
+
+      <form class="search" onsubmit="return false">
+        <label><svg><use href="#search"/></svg><input placeholder="Search for dishes, restaurants..."></label>
+        <span class="search-loc"><svg><use href="#pin"/></svg>Jaipur<svg><use href="#down"/></svg></span>
+        <button class="btn">Find Food <svg><use href="#arrow"/></svg></button>
+      </form>
+
+      <div class="popular">Popular: <span>Biryani</span><span>Pizza</span><span>Burger</span><span>Pasta</span><span>Sushi</span></div>
+    </div>
+
+    <div class="handwritten note">Good Food Happier Mood</div>
+  </header>
+
+  <main class="content">
+
+    <!-- ============ CATEGORIES ============ -->
+    <div class="categories">
+      <a class="category active" href="#menu"><span class="circle"><svg><use href="#grid"/></svg></span>All</a>
+      <a class="category" href="#menu"><span class="circle"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=200&q=70" alt=""></span>Indian</a>
+      <a class="category" href="#menu"><span class="circle"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=200&q=70" alt=""></span>Pizza</a>
+      <a class="category" href="#menu"><span class="circle"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=200&q=70" alt=""></span>Burger</a>
+      <a class="category" href="#menu"><span class="circle"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=200&q=70" alt=""></span>Chinese</a>
+      <a class="category" href="#menu"><span class="circle"><img src="https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=200&q=70" alt=""></span>South Indian</a>
+      <a class="category" href="#menu"><span class="circle"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=200&q=70" alt=""></span>Desserts</a>
+      <a class="category" href="#menu"><span class="circle"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=200&q=70" alt=""></span>Beverages</a>
+      <a class="category" href="#menu"><span class="circle"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=200&q=70" alt=""></span>Healthy</a>
+    </div>
+
+    <!-- ============ FEATURED DISHES ============ -->
+    <section id="menu">
+      <div class="section-head">
+        <div><h2>Featured Dishes</h2><p>Handpicked favorites just for you.</p></div>
+        <div class="controls">View All
+          <span class="round"><svg><use href="#left"/></svg></span>
+          <span class="round"><svg><use href="#right"/></svg></span>
+        </div>
+      </div>
+
+      <!-- To add a dish, copy one <article> block and change the text -->
+      <div class="dishes">
+        <article class="card">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=75" alt="Chicken Biryani"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+          <div class="info">
+            <h3>Chicken Biryani</h3><p class="desc">Aromatic &amp; flavorful</p>
+            <div class="rating"><svg><use href="#star"/></svg><b>4.8</b> (2.1k)</div>
+            <div class="buy"><strong>₹249</strong><a class="btn btn-small" href="#">Add <svg><use href="#plus"/></svg></a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=75" alt="Margherita Pizza"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+          <div class="info">
+            <h3>Margherita Pizza</h3><p class="desc">Classic delight</p>
+            <div class="rating"><svg><use href="#star"/></svg><b>4.6</b> (1.8k)</div>
+            <div class="buy"><strong>₹299</strong><a class="btn btn-small" href="#">Add <svg><use href="#plus"/></svg></a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=75" alt="Crispy Chicken Burger"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+          <div class="info">
+            <h3>Crispy Chicken Burger</h3><p class="desc">Juicy &amp; Crunchy</p>
+            <div class="rating"><svg><use href="#star"/></svg><b>4.5</b> (1.2k)</div>
+            <div class="buy"><strong>₹199</strong><a class="btn btn-small" href="#">Add <svg><use href="#plus"/></svg></a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=500&q=75" alt="Paneer Butter Masala"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+          <div class="info">
+            <h3>Paneer Butter Masala</h3><p class="desc">Rich &amp; Creamy</p>
+            <div class="rating"><svg><use href="#star"/></svg><b>4.7</b> (980)</div>
+            <div class="buy"><strong>₹229</strong><a class="btn btn-small" href="#">Add <svg><use href="#plus"/></svg></a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=500&q=75" alt="Chocolate Lava Cake"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+          <div class="info">
+            <h3>Chocolate Lava Cake</h3><p class="desc">Heavenly Dessert</p>
+            <div class="rating"><svg><use href="#star"/></svg><b>4.9</b> (1.1k)</div>
+            <div class="buy"><strong>₹149</strong><a class="btn btn-small" href="#">Add <svg><use href="#plus"/></svg></a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PROMO BANNER ============ -->
+    <section class="promo">
+      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=75" alt="Noodle bowl">
+      <div class="promo-text">
+        <small>Special Offer</small>
+        <h2>Flat <span class="orange">30% OFF</span></h2>
+        <p>On Your First Order</p>
+        <div class="promo-row">
+          <span class="code">Use Code <b>TASTE30</b> <svg><use href="#copy"/></svg></span>
+          <a class="btn" href="#">Order Now <svg><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="handwritten note">Good Food Better Days</div>
+    </section>
+
+    <!-- ============ WHY CHOOSE US ============ -->
+    <section class="why" id="about">
+      <div>
+        <div class="section-head"><div><h2>Why Choose TasteHub?</h2><p>More than just food, we deliver happiness.</p></div></div>
+        <div class="features">
+          <div class="feature"><div class="icon-circle c1"><svg><use href="#bike"/></svg></div><b>Fast Delivery</b>On time, every time</div>
+          <div class="feature"><div class="icon-circle c2"><svg><use href="#leaf"/></svg></div><b>Fresh Ingredients</b>Quality you can taste</div>
+          <div class="feature"><div class="icon-circle c3"><svg><use href="#hat"/></svg></div><b>Expert Chefs</b>Crafted with love</div>
+          <div class="feature"><div class="icon-circle c4"><svg><use href="#shield"/></svg></div><b>Safe &amp; Secure</b>Your safety, our priority</div>
+        </div>
+      </div>
+      <div class="handwritten dark-note">Good Food Good Life</div>
+    </section>
+
+</div>
+</body>
+</html>

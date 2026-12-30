@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Shop – Good Food Great Mood</title>
+
+  <!-- Fonts & Styles -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+</head>
+<body>
+
+  <!-- ================= SVG Icon Sprite ================= -->
+  <svg class="icons">
+    <symbol id="hat" viewBox="0 0 24 24">
+      <path d="M6 14a4 4 0 0 1-1-7.7A5 5 0 0 1 12 3a5 5 0 0 1 7 3.3A4 4 0 0 1 18 14v6H6z"/>
+      <path d="M6 17h12"/>
+    </symbol>
+    <symbol id="search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="M21 21l-4.3-4.3"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/>
+      <circle cx="12" cy="9" r="2.5"/>
+    </symbol>
+    <symbol id="down" viewBox="0 0 24 24">
+      <path d="M6 9l6 6 6-6"/>
+    </symbol>
+    <symbol id="cart" viewBox="0 0 24 24">
+      <circle cx="9" cy="20" r="1.5"/>
+      <circle cx="18" cy="20" r="1.5"/>
+      <path d="M2 3h3l3 12h11l2-8H6"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 24 24">
+      <path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 24 24">
+      <path d="M12 2l3 7 7 .6-5.4 4.8L18.2 22 12 18l-6.2 4 1.6-7.6L2 9.6 9 9z"/>
+    </symbol>
+    <symbol id="arr" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="l" viewBox="0 0 24 24">
+      <path d="M15 6l-6 6 6 6"/>
+    </symbol>
+    <symbol id="r" viewBox="0 0 24 24">
+      <path d="M9 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="grid" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="6" height="6" rx="1.5"/>
+      <rect x="14" y="4" width="6" height="6" rx="1.5"/>
+      <rect x="4" y="14" width="6" height="6" rx="1.5"/>
+      <rect x="14" y="14" width="6" height="6" rx="1.5"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" rx="2"/>
+      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+    </symbol>
+    <symbol id="bike" viewBox="0 0 24 24">
+      <circle cx="6" cy="17" r="3"/>
+      <circle cx="18" cy="17" r="3"/>
+      <path d="M6 17h5l3-8h3M9 9h3"/>
+    </symbol>
+    <symbol id="leaf" viewBox="0 0 24 24">
+      <path d="M5 19C5 9 10 4 20 4c0 10-5 15-15 15zM5 19l8-8"/>
+    </symbol>
+    <symbol id="shield" viewBox="0 0 24 24">
+      <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>
+      <path d="M9 12l2 2 4-4"/>
+    </symbol>
+    <symbol id="apple" viewBox="0 0 24 24">
+      <path d="M16 13c0-2 2-3 2-3-1-2-3-2-4-2s-1 1-2 1-2-1-3-1c-2 0-4 2-4 5s2 8 4 8c1 0 2-1 3-1s2 1 3 1c2 0 3-4 4-5-2-1-3-2-3-3zM14 6c1-1 1-2 1-3-1 0-3 1-3 3 0 1 1 1 2 0z"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24">
+      <path d="M5 3l15 9-15 9z"/>
+    </symbol>
+  </svg>
+
+  <div class="page">
+
+    <!-- ================= HOME PAGE ================= -->
+    <div class="pg" id="home">
+      <header class="hero">
+        <nav>
+          <a class="brand" href="#home">
+            <svg><use href="#hat"/></svg>Food <b>Shop</b>
+          </a>
+          <div class="links">
+            <a class="on" href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+            <a href="#blog">Blog</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div class="nav-r">
+              <svg width="16" height="16"><use href="#search"/></svg>
+              <input placeholder="Search ...">
+            <span class="loc">
+              <svg><use href="#pin"/></svg>Jaipur<svg><use href="#down"/></svg>
+            </span>
+            <span class="cart">
+              <svg width="22" height="22"><use href="#cart"/></svg><i>2</i>
+            </span>
+            <a class="btn ghost" href="#">Login</a>
+            <a class="btn" href="#">Sign Up</a>
+          </div>
+        </nav>
+
+        <div class="hero-body">
+          <div class="eyebrow"><span class="o">DELICIOUS FOOD</span> FOR A BETTER YOU</div>
+          <h1>Good Food<br>Great <span class="o">Mood</span></h1>
+          <p>Fresh ingredients. Delicious flavors.<br>Delivered with love.</p>
+
+          <form class="search" onsubmit="return false">
+            <label>
+              <svg width="16" height="16"><use href="#search"/></svg>
+              <input placeholder="Search for dishes, restaurants...">
+            </label>
+            <span class="loc">
+              <svg><use href="#pin"/></svg>Jaipur<svg><use href="#down"/></svg>
+            </span>
+            <button class="btn">
+              Find Food <svg><use href="#arr"/></svg>
+            </button>
+          </form>
+
+          <div class="pop">
+            Popular:
+            <span>Biryani</span>
+            <span>Pizza</span>
+            <span>Burger</span>
+            <span>Pasta</span>
+            <span>Sushi</span>
+          </div>
+        </div>
+
+        <div class="note hand">Good Food Happier Mood</div>
+      </header>
+
+      <main class="wrap">
+        <!-- Categories -->
+        <div class="cats">
+          <a class="cat on" href="#">
+            <span class="c"><svg width="24" height="24"><use href="#grid"/></svg></span>All
+          </a>
+          <a class="cat" href="#">
+            <span class="c"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIly0fOZwKacaym_u50WrDmkBShRm_05RRwp57xTmlpA&s=10" alt="Khmer food"></span>Khmer
+          </a>
+          <a class="cat" href="#">
+            <span class="c"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=200&q=70" alt=""></span>Pizza
+          </a>
+          <a class="cat" href="#">
+            <span class="c"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=200&q=70" alt=""></span>Burger
+          </a>
+          <a class="cat" href="#">
+            <span class="c"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=200&q=70" alt=""></span>Chinese
+          </a>
+          <a class="cat" href="#">
+            <span class="c"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=200&q=70" alt=""></span>Desserts
+          </a>
+          <a class="cat" href="#">
+            <span class="c"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=200&q=70" alt=""></span>Beverages
+          </a>
+          <a class="cat" href="#">
+            <span class="c"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=200&q=70" alt=""></span>Healthy
+          </a>
+        </div>
+
+        <!-- Featured Dishes -->
+        <input type="radio" name="slide" id="s1" class="slide-radio" checked>
+            <input type="radio" name="slide" id="s2" class="slide-radio">
+
+            <div class="head">
+              <div>
+                <h2>Featured Dishes</h2>
+                <p>Handpicked favorites just for you.</p>
+              </div>
+              <div class="ctl">
+                <a class="view-all" href="#menu">View All</a>
+                <label class="rb prev" for="s1"><svg><use href="#l"/></svg></label>
+                <label class="rb next" for="s2"><svg><use href="#r"/></svg></label>
+              </div>
+            </div>
+
+        <div class="row row-cols-2 row-cols-lg-5 g-2 dishes" id="dishes">
+          <div class="col">
+            <article class="card h-100">
+              <div class="ph">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIly0fOZwKacaym_u50WrDmkBShRm_05RRwp57xTmlpA&s=10" alt="Fish Amok">
+                <span class="heart"><svg><use href="#heart"/></svg></span>
+              </div>
+              <div class="in">
+                <h3>Fish Amok</h3>
+                <p class="d">អាម៉ុកត្រី</p>
+                <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.8</b> (2.1k)</div>
+                <div class="buy">
+                  <strong>5$</strong>
+                  <a class="btn" href="#">Buy<svg width="12" height="12"></svg></a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <article class="card h-100">
+              <div class="ph">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=75" alt="Margherita Pizza">
+                <span class="heart"><svg><use href="#heart"/></svg></span>
+              </div>
+              <div class="in">
+                <h3>Margherita Pizza</h3>
+                <p class="d">Classic delight</p>
+                <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.6</b> (1.8k)</div>
+                <div class="buy">
+                  <strong>15$</strong>
+                  <a class="btn" href="#">Buy <svg width="12" height="12"></svg></a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card h-100">
+              <div class="ph">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=75" alt="Margherita Pizza">
+                <span class="heart"><svg><use href="#heart"/></svg></span>
+              </div>
+              <div class="in">
+                <h3>Margherita Pizza</h3>
+                <p class="d">Classic delight</p>
+                <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.6</b> (1.8k)</div>
+                <div class="buy">
+                  <strong>15$</strong>
+                  <a class="btn" href="#">Buy <svg width="12" height="12"></svg></a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <article class="card h-100">
+              <div class="ph">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=75" alt="Crispy Chicken Burger">
+                <span class="heart"><svg><use href="#heart"/></svg></span>
+              </div>
+              <div class="in">
+                <h3>Crispy Chicken Burger</h3>
+                <p class="d">Juicy &amp; Crunchy</p>
+                <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.5</b> (1.2k)</div>
+                <div class="buy">
+                  <strong>8$</strong>
+                  <a class="btn" href="#">Buy <svg width="12" height="12"></svg></a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <article class="card h-100">
+              <div class="ph">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSr9MQHGC5G3emAaQgwaBjUez0HEZU9acNAhfVf9tvO_g&s=10" alt="Beef Lok Lak">
+                <span class="heart"><svg><use href="#heart"/></svg></span>
+              </div>
+              <div class="in">
+                <h3>Beef Lok Lak</h3>
+                <p class="d">ឡុកឡាក់សាច់គោ</p>
+                <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.7</b> (950)</div>
+                <div class="buy">
+                  <strong>13$</strong>
+                  <a class="btn" href="#">Buy <svg width="12" height="12"></svg></a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <article class="card h-100">
+              <div class="ph">
+                <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=500&q=75" alt="Chocolate Lava Cake">
+                <span class="heart"><svg><use href="#heart"/></svg></span>
+              </div>
+              <div class="in">
+                <h3>Chocolate Lava Cake</h3>
+                <p class="d">Heavenly Dessert</p>
+                <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.9</b> (1.5k)</div>
+                <div class="buy">
+                  <strong>9$</strong>
+                  <a class="btn" href="#">Buy<svg width="12" height="12"></svg></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <!-- Promo Banner -->
+        <section class="promo">
+          <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=75" alt="Noodle bowl">
+          <div>
+            <small>Special Offer</small>
+            <h2>Flat <span class="o">30% OFF</span></h2>
+            <p>On Your First Order</p>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <span class="code">Use Code <b>TASTE30</b> <svg width="14" height="14"><use href="#copy"/></svg></span>
+              <a class="btn" href="#">Order Now <svg width="14" height="14"></svg></a>
+            </div>
+          </div>
+          <div class="note hand">Good Food Better Days</div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="why">
+          <div>
+            <div class="head">
+              <div>
+                <h2>Why Choose Food Shop?</h2>
+                <p>More than just food, we deliver happiness.</p>
+              </div>
+            </div>
+            <div class="feats">
+              <div class="f">
+                <div class="ic t1"><svg><use href="#bike"/></svg></div>
+                <b>Fast Delivery</b>On time, every time
+              </div>
+              <div class="f">
+                <div class="ic t2"><svg><use href="#leaf"/></svg></div>
+                <b>Fresh Ingredients</b>Quality you can taste
+              </div>
+              <div class="f">
+                <div class="ic t3"><svg><use href="#hat"/></svg></div>
+                <b>Expert Chefs</b>Crafted with love
+              </div>
+              <div class="f">
+                <div class="ic t4"><svg><use href="#shield"/></svg></div>
+                <b>Safe &amp; Secure</b>Your safety, our priority
+              </div>
+            </div>
+          </div>
+          <div class="hand">Good Food Good Life</div>
+        </section>
+
+        <!-- App Download & Reviews -->
+        <section class="row g-4 mt-1 mb-4">
+          <div class="col-lg-6">
+            <div class="app h-100">
+              <div class="phone">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=300&q=70" alt="App preview">
+              </div>
+              <div>
+                <h3>Delicious Food<br>At Your Fingertips</h3>
+                <p>Download our app and enjoy exclusive offers, faster ordering and more.</p>
+                <a class="store" href="#">
+                  <svg><use href="#apple"/></svg>
+                  <span>Download on the<b>App Store</b></span>
+                </a>
+                <a class="store" href="#">
+                  <svg><use href="#play"/></svg>
+                  <span>GET IT ON<b>Google Play</b></span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 say">
+            <h3>What Our Customers Say</h3>
+            <div class="rev">
+              <div class="av"><img src="data:image/jpeg;base64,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" alt="Rahul Sharma"></div>
+              <div>
+                <b>Visal Saturo</b>
+                <div class="stars">★★★★★</div>
+                “Amazing food quality and super fast delivery! Food Shop is now my go-to food app.”
+              </div>
+              <div class="ctl">
+                <span class="rb"><svg><use href="#l"/></svg></span>
+                <span class="rb"><svg><use href="#r"/></svg></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ================= MENU PAGE ================= -->
+    <div class="pg" id="menu">
+      <header class="hero sub">
+        <nav>
+          <a class="brand" href="#home">
+            <svg><use href="#hat"/></svg>Food <b>Shop</b>
+          </a>
+          <div class="links">
+            <a href="#home">Home</a>
+            <a class="on" href="#menu">Menu</a>
+            <a href="#about">About</a>
+            <a href="#blog">Blog</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div class="nav-r">
+            <svg width="20" height="20"><use href="#search"/></svg>
+            <span class="loc">
+              <svg><use href="#pin"/></svg>Jaipur<svg><use href="#down"/></svg>
+            </span>
+            <span class="cart">
+              <svg width="22" height="22"><use href="#cart"/></svg><i>2</i>
+            </span>
+            <a class="btn ghost" href="#">Login</a>
+            <a class="btn" href="#">Sign Up</a>
+          </div>
+        </nav>
+        <div class="sub-body">
+          <h1>Our Menu</h1>
+          <p>Fresh dishes from kitchens across Jaipur, ready when you are.</p>
+        </div>
+      </header>
+
+      <main class="wrap">
+        <section class="sec">
+          <div class="chips">
+            <input type="radio" name="food" id="f-all" checked><label class="chip" for="f-all">All</label>
+            <input type="radio" name="food" id="f-khmer"><label class="chip" for="f-khmer">Khmer</label>
+            <input type="radio" name="food" id="f-pizza"><label class="chip" for="f-pizza">Pizza</label>
+            <input type="radio" name="food" id="f-burger"><label class="chip" for="f-burger">Burger</label>
+            <input type="radio" name="food" id="f-chinese"><label class="chip" for="f-chinese">Chinese</label>
+            <input type="radio" name="food" id="f-desserts"><label class="chip" for="f-desserts">Desserts</label>
+            <input type="radio" name="food" id="f-beverages"><label class="chip" for="f-beverages">Beverages</label>
+            <input type="radio" name="food" id="f-healthy"><label class="chip" for="f-healthy">Healthy</label>
+          </div>
+
+          <div class="row row-cols-2 row-cols-lg-5 g-2">
+            <div class="col">
+              <article class="card h-100">
+                <div class="ph">
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIly0fOZwKacaym_u50WrDmkBShRm_05RRwp57xTmlpA&s=10" alt="Khmer 1">                  <span class="heart"><svg><use href="#heart"/></svg></span>
+                </div>
+                <div class="in">
+                  <h3>Fish Amok</h3>
+                  <p class="d">អាម៉ុកត្រី</p>
+                  <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.8</b> (2.1k)</div>
+                  <div class="buy">
+                    <strong>10$</strong>
+                    <a class="btn" href="#">Buy <svg width="12" height="12"></svg></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="card h-100">
+                <div class="ph">
+                  <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=75" alt="Margherita Pizza">
+                  <span class="heart"><svg><use href="#heart"/></svg></span>
+                </div>
+                <div class="in">
+                  <h3>Margherita Pizza</h3>
+                  <p class="d">Classic delight</p>
+                  <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.6</b> (1.8k)</div>
+                  <div class="buy">
+                    <strong>15$</strong>
+                   <a class="btn" href="#">Buy <svg width="12" height="12"></svg></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="card h-100">
+                <div class="ph">
+                  <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=75" alt="Crispy Chicken Burger">
+                  <span class="heart"><svg><use href="#heart"/></svg></span>
+                </div>
+                <div class="in">
+                  <h3>Crispy Chicken Burger</h3>
+                  <p class="d">Juicy &amp; Crunchy</p>
+                  <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.5</b> (1.2k)</div>
+                  <div class="buy">
+                    <strong>20$</strong>
+                   <a class="btn" href="#">Buy <svg width="12" height="12"></svg></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="card h-100">
+                <div class="ph">
+                 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSr9MQHGC5G3emAaQgwaBjUez0HEZU9acNAhfVf9tvO_g&s=10" alt="Khmer 2">
+                  <span class="heart"><svg><use href="#heart"/></svg></span>
+                </div>
+                <div class="in">
+                  <h3>Beef Lok Lak</h3>
+                  <p class="d">ឡុកឡាក់សាច់គោ</p>
+                  <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.7</b> (950)</div>
+                  <div class="buy">
+                    <strong>25$</strong>
+                    <a class="btn" href="#">Buy <svg width="12" height="12"></svg></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="card h-100">
+                <div class="ph">
+                  <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=500&q=75" alt="Chocolate Lava Cake">
+                  <span class="heart"><svg><use href="#heart"/></svg></span>
+                </div>
+                <div class="in">
+                  <h3>Chocolate Lava Cake</h3>
+                  <p class="d">Heavenly Dessert</p>
+                  <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.9</b> (1.5k)</div>
+                  <div class="buy">
+                    <strong>20$</strong>
+                    <a class="btn" href="#">Buy <svg width="12" height="12"></svg></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="card h-100">
+                <div class="ph">
+                  <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=75" alt="Veggie Buddha Bowl">
+                  <span class="heart"><svg><use href="#heart"/></svg></span>
+                </div>
+                <div class="in">
+                  <h3>Veggie Buddha Bowl</h3>
+                  <p class="d">Fresh &amp; Healthy</p>
+                  <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.4</b> (640)</div>
+                  <div class="buy">
+                    <strong>20$</strong>
+                    <a class="btn" href="#">Buy <svg width="12" height="12"></svg></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="card h-100">
+                <div class="ph">
+                  <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=75" alt="Hakka Noodles">
+                  <span class="heart"><svg><use href="#heart"/></svg></span>
+                </div>
+                <div class="in">
+                  <h3>Hakka Noodles</h3>
+                  <p class="d">Wok-tossed Chinese</p>
+                  <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.5</b> (870)</div>
+                  <div class="buy">
+                    <strong>15$</strong>
+                   <a class="btn" href="#">Buy <svg width="12" height="12"></svg></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="card h-100">
+                <div class="ph">
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqDYvClZX4sclyYWQjYVp-pr4w-rtkhWFnaVoLR94vSQ&s=10" alt="Khmer 3">
+                  <span class="heart"><svg><use href="#heart"/></svg></span>
+                </div>
+                <div class="in">
+                  <h3>Samlor Korko</h3>
+                  <p class="d">សម្លកកូរ</p>
+                  <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.6</b> (1.1k)</div>
+                  <div class="buy">
+                    <strong>29$</strong>
+                   <a class="btn" href="#">Buy <svg width="12" height="12"></svg></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="card h-100">
+                <div class="ph">
+                  <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=500&q=75" alt="Cold Coffee">
+                  <span class="heart"><svg><use href="#heart"/></svg></span>
+                </div>
+                <div class="in">
+                  <h3>Cold Coffee</h3>
+                  <p class="d">Chilled &amp; Creamy</p>
+                  <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.3</b> (520)</div>
+                  <div class="buy">
+                    <strong>18$</strong>
+                    <a class="btn" href="#">Buy <svg width="12" height="12"></svg></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="card h-100">
+                <div class="ph">
+                  <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=75" alt="Red Velvet Slice">
+                  <span class="heart"><svg><use href="#heart"/></svg></span>
+                </div>
+                <div class="in">
+                  <h3>Red Velvet Slice</h3>
+                  <p class="d">Soft &amp; Sweet</p>
+                  <div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.7</b> (730)</div>
+                  <div class="buy">
+                    <strong>13$</strong>
+                    <a class="btn" href="#">Buy <svg width="12" height="12"></svg></a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ================= ABOUT PAGE ================= -->
+    <div class="pg" id="about">
+      <header class="hero sub">
+        <nav>
+          <a class="brand" href="#home">
+            <svg><use href="#hat"/></svg>Food <b>Shop</b>
+          </a>
+          <div class="links">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a class="on" href="#about">About</a>
+            <a href="#blog">Blog</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div class="nav-r">
+            <svg width="20" height="20"><use href="#search"/></svg>
+            <span class="loc">
+              <svg><use href="#pin"/></svg>Jaipur<svg><use href="#down"/></svg>
+            </span>
+            <span class="cart">
+              <svg width="22" height="22"><use href="#cart"/></svg><i>2</i>
+            </span>
+            <a class="btn ghost" href="#">Login</a>
+            <a class="btn" href="#">Sign Up</a>
+          </div>
+        </nav>
+        <div class="sub-body">
+          <h1>About Food Shop</h1>
+          <p>More than just food, we deliver happiness.</p>
+        </div>
+      </header>
+
+      <main class="wrap">
+        <section class="sec">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+              <div class="pic">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=75" alt="Our kitchen">
+              </div>
+            </div>
+            <div class="col-lg-6 about-text">
+              <h2>Food made with care, delivered on time</h2>
+              <p>Food Shop started with a simple idea: ordering food should feel as good as eating it. We partner with local kitchens and expert chefs, and use fresh ingredients every day.</p>
+              <p>Our riders are trained for safe, quick delivery so your meal arrives hot and exactly how it should taste.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec">
+          <div class="row row-cols-1 row-cols-lg-4 g-3">
+            <div class="col">
+              <div class="stat h-100"><b>500+</b><span>Partner kitchens</span></div>
+            </div>
+            <div class="col">
+              <div class="stat h-100"><b>2M+</b><span>Orders delivered</span></div>
+            </div>
+            <div class="col">
+              <div class="stat h-100"><b>4.8★</b><span>Average rating</span></div>
+            </div>
+            <div class="col">
+              <div class="stat h-100"><b>30 min</b><span>Typical delivery</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h2>What we stand for</h2>
+          <div class="feats justify-content-between m-0">
+            <div class="f">
+              <div class="ic t1"><svg><use href="#bike"/></svg></div>
+              <b>Fast Delivery</b>On time, every time
+            </div>
+            <div class="f">
+              <div class="ic t2"><svg><use href="#leaf"/></svg></div>
+              <b>Fresh Ingredients</b>Quality you can taste
+            </div>
+            <div class="f">
+              <div class="ic t3"><svg><use href="#hat"/></svg></div>
+              <b>Expert Chefs</b>Crafted with love
+            </div>
+            <div class="f">
+              <div class="ic t4"><svg><use href="#shield"/></svg></div>
+              <b>Safe &amp; Secure</b>Your safety, our priority
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ================= BLOG PAGE ================= -->
+    <div class="pg" id="blog">
+      <header class="hero sub">
+        <nav>
+          <a class="brand" href="#home">
+            <svg><use href="#hat"/></svg>Food <b>Shop</b>
+          </a>
+          <div class="links">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+            <a class="on" href="#blog">Blog</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div class="nav-r">
+            <svg width="20" height="20"><use href="#search"/></svg>
+            <span class="loc">
+              <svg><use href="#pin"/></svg>Jaipur<svg><use href="#down"/></svg>
+            </span>
+            <span class="cart">
+              <svg width="22" height="22"><use href="#cart"/></svg><i>2</i>
+            </span>
+            <a class="btn ghost" href="#">Login</a>
+            <a class="btn" href="#">Sign Up</a>
+          </div>
+        </nav>
+        <div class="sub-body">
+          <h1>Food Shop Blog</h1>
+          <p>Recipes, kitchen stories and tips for a better mood.</p>
+        </div>
+      </header>
+
+      <main class="wrap">
+        <section class="sec">
+          <div class="row row-cols-1 row-cols-lg-3 g-3">
+            <div class="col">
+              <article class="post h-100">
+                <div class="ph"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIly0fOZwKacaym_u50WrDmkBShRm_05RRwp57xTmlpA&s=10" alt=""></div>
+                <div class="in">
+                  <small>Recipes</small>
+                  <h3>The secret behind a perfect Fish Amok</h3>
+                  <p>Layering, slow steam and saffron milk: our head chef explains why patience wins.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="post h-100">
+                <div class="ph"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=75" alt=""></div>
+                <div class="in">
+                  <small>Tips</small>
+                  <h3>5 ways to reheat pizza without losing the crunch</h3>
+                  <p>Skip the microwave. A hot pan and a lid bring back crisp crust and melty cheese.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="post h-100">
+                <div class="ph"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=75" alt=""></div>
+                <div class="in">
+                  <small>Stories</small>
+                  <h3>Meet the chefs behind your Friday night burger</h3>
+                  <p>A look at the kitchens, the sourcing and the people who cook your order.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="post h-100">
+                <div class="ph"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=75" alt=""></div>
+                <div class="in">
+                  <small>Healthy</small>
+                  <h3>Build a balanced bowl in ten minutes</h3>
+                  <p>Grains, greens, protein and a punchy dressing: a simple weekday formula.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="post h-100">
+                <div class="ph"><img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=500&q=75" alt=""></div>
+                <div class="in">
+                  <small>Dessert</small>
+                  <h3>Why lava cakes need exactly 12 minutes</h3>
+                  <p>Timing, temperature and a good dark chocolate make the molten centre.</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="post h-100">
+                <div class="ph"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=75" alt=""></div>
+                <div class="in">
+                  <small>News</small>
+                  <h3>Now delivering across more of Jaipur</h3>
+                  <p>New neighbourhoods, faster routes and extended late-night hours.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ================= CONTACT PAGE ================= -->
+    <div class="pg" id="contact">
+      <header class="hero sub">
+        <nav>
+          <a class="brand" href="#home">
+            <svg><use href="#hat"/></svg>Food <b>Shop</b>
+          </a>
+          <div class="links">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+            <a href="#blog">Blog</a>
+            <a class="on" href="#contact">Contact</a>
+          </div>
+          <div class="nav-r">
+            <svg width="20" height="20"><use href="#search"/></svg>
+            <span class="loc">
+              <svg><use href="#pin"/></svg>Jaipur<svg><use href="#down"/></svg>
+            </span>
+            <span class="cart">
+              <svg width="22" height="22"><use href="#cart"/></svg><i>2</i>
+            </span>
+            <a class="btn ghost" href="#">Login</a>
+            <a class="btn" href="#">Sign Up</a>
+          </div>
+        </nav>
+        <div class="sub-body">
+          <h1>Contact Us</h1>
+          <p>Questions, feedback or partnerships? We read every message.</p>
+        </div>
+      </header>
+
+      <main class="wrap">
+        <section class="sec">
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <h2>Send us a message</h2>
+              <form class="contact" action="#" method="post">
+                <input class="form-control" placeholder="Your name" required>
+                <input class="form-control" type="email" placeholder="Email address" required>
+                <select class="form-select">
+                  <option>Order support</option>
+                  <option>Partnership</option>
+                  <option>Feedback</option>
+                </select>
+                <textarea class="form-control" placeholder="How can we help?" required></textarea>
+                <button class="btn">
+                  Send message <svg width="14" height="14"><use href="#arr"/></svg>
+                </button>
+              </form>
+            </div>
+
+            <div class="col-lg-6 info align-content-start">
+              <h2>Reach us</h2>
+              <div>
+                <svg><use href="#pin"/></svg>
+                <span><b>Visit</b>12 MI Road, Jaipur, Rajasthan</span>
+              </div>
+              <div>
+                <svg><use href="#cart"/></svg>
+                <span><b>Call</b>+91 98765 43210</span>
+              </div>
+              <div>
+                <svg><use href="#search"/></svg>
+                <span><b>Email</b>hello@foodshop.example</span>
+              </div>
+              <div>
+                <svg><use href="#bike"/></svg>
+                <span><b>Hours</b>Daily, 9 AM to midnight</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <!-- ===== Privacy Page ===== -->
+<div class="pg" id="privacy">
+  <header class="hero sub">
+    <nav>
+      <a class="brand" href="#home">Food <b>Shop</b></a>
+      <div class="links"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#contact">Contact</a></div>
+    </nav>
+    <div class="sub-body"><h1>Privacy Policy</h1></div>
+  </header>
+  <main class="wrap"><section class="sec"><p>We use your information only to process and deliver your orders.</p></section></main>
+</div>
+
+<!-- ===== Terms Page ===== -->
+<div class="pg" id="terms">
+  <header class="hero sub">
+    <nav>
+      <a class="brand" href="#home">Food <b>Shop</b></a>
+      <div class="links"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#contact">Contact</a></div>
+    </nav>
+    <div class="sub-body"><h1>Terms of Service</h1></div>
+  </header>
+  <main class="wrap"><section class="sec"><p>By ordering from Food Shop, you agree to our ordering and delivery terms.</p></section></main>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="f-top">
+    <div class="f-about">
+      <a class="brand" href="#home"><svg><use href="#hat"/></svg>Food <b>Shop</b></a>
+      <p>Fresh ingredients and delicious flavors, delivered with love.</p>
+        <div class="social">
+          <a class="fb" href="https://www.facebook.com/A" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a class="ig" href="https://www.instagram.com/" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a class="tw" href="https://x.com/" target="_blank" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+          <a class="tg" href="https://telegram.org/" target="_blank" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+        </div>
+    </div>
+
+    <div class="f-col">
+      <h4>EXPLORE</h4>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#blog">Blog</a>
+    </div>
+    <div class="f-col">
+      <h4>COMPANY</h4>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2026 Food Shop. All rights reserved.</span>
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;">↑ Back to top</a>
+  </div>
+
+  <div class="f-big">Food Shop</div>
+
+</footer>
+  </div>
+</body>
+</html>

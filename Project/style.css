@@ -1,0 +1,800 @@
+/* ==========================================================================
+   1. Colors & Base
+   ========================================================================== */
+:root {
+  --orange: #f97316;
+  --dark: #14110f;
+  --cream: #fffaf5;
+  --muted: #6f6760;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--dark);
+  font-size: 14px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+}
+
+h2,
+h3 {
+  font-size: 22px;
+}
+
+p {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
+.icons {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.page {
+  max-width: 1100px;
+  margin: auto;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.wrap {
+  padding: 10px 32px 30px;
+}
+
+.o {
+  color: var(--orange);
+}
+
+
+/* ==========================================================================
+   2. Buttons
+   ========================================================================== */
+.btn {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--orange);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #ea580c;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #ea580c;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.ghost {
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: #6b5f55;
+}
+
+
+/* ==========================================================================
+   3. Header & Navbar 
+   ========================================================================== */
+.hero,
+.hero.sub {
+  position: relative;
+  color: #fff;
+  background:
+    linear-gradient(rgba(20, 17, 15, 0.55), rgba(20, 17, 15, 0.65)),
+    url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTd_vWL9key_aXAG7cXdHH5BCF1-48p4Xg3l-5N7xRXvA&s=10")
+    center / cover no-repeat;
+}
+
+.hero > :not(img) {
+  position: relative;
+}
+
+.hero p {
+  color: #e5ddd5;
+}
+
+nav,
+.nav-r,
+.links,
+.loc,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+nav {
+  padding: 16px 32px;
+}
+
+.nav-r {
+  margin-left: auto;
+}
+
+.brand {
+  gap: 6px;
+  font: 700 28px Caveat, cursive;
+  color: #fff;
+}
+
+.brand b,
+.brand svg,
+.links .on,
+.links a:hover {
+  color: var(--orange);
+}
+
+.loc {
+  gap: 6px;
+}
+
+.cart {
+  position: relative;
+  font-size: 20px;
+}
+
+.cart i {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: #e11d2e;
+  border-radius: 50%;
+  width: 16px;
+  font: 700 10px/16px sans-serif;
+  text-align: center;
+}
+
+.hero-body,
+.sub-body {
+  padding: 40px 32px;
+}
+
+.hero h1 {
+  font-size: 52px;
+  margin: 10px 0;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 480px;
+  background: #fff;
+  color: #222;
+  border-radius: 10px;
+  padding: 6px 6px 6px 14px;
+  margin: 20px 0 14px;
+}
+
+.search label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search input {
+  border: 0;
+  outline: 0;
+  width: 100%;
+}
+
+.pop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pop span,
+.chip {
+  border: 1px solid #ddd3ca;
+  border-radius: 50px;
+  padding: 5px 14px;
+}
+
+.hand {
+  font: 700 34px/1 Caveat, cursive;
+}
+
+.note {
+  position: absolute !important;
+  right: 30px;
+  top: 80px;
+  width: 110px;
+}
+
+
+/* ==========================================================================
+   4. Categories & Filters
+   ========================================================================== */
+.cats {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.cat {
+  text-align: center;
+  min-width: 64px;
+}
+
+.cat .c {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  overflow: hidden;
+  font-size: 24px;
+}
+
+.cat.on {
+  color: var(--orange);
+}
+
+.cat.on .c {
+  border: 2px solid var(--orange);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.chip.on,
+.chip:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+
+/* ==========================================================================
+   5. Cards
+   ========================================================================== */
+.card,
+.post,
+.stat,
+.rev,
+.info div {
+  background: #fff;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px #5032141a;
+  overflow: hidden;
+}
+
+.card,
+.post {
+  transition: transform 0.2s;
+}
+
+.card:hover,
+.post:hover {
+  transform: translateY(-4px);
+}
+
+.ph {
+  position: relative;
+  height: 120px;
+}
+
+.post .ph {
+  height: 170px;
+}
+
+.in {
+  padding: 12px;
+}
+
+.in h3 {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.post h3 {
+  font-size: 16px;
+}
+
+.in p,
+.rate,
+.f,
+.store {
+  font-size: 11px;
+}
+
+.heart {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #0006;
+  color: #fff;
+}
+
+.rate svg,
+.stars {
+  color: var(--orange);
+  fill: var(--orange);
+}
+
+.buy,
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.buy {
+  margin-top: 8px;
+}
+
+.post small {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+
+/* ==========================================================================
+   6. Home Sections
+   ========================================================================== */
+.head {
+  margin: 20px 0 12px;
+}
+
+.ctl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rb {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+}
+
+.promo {
+  position: relative;
+  background: var(--dark);
+  color: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 24px 32px;
+  margin: 24px 0;
+}
+
+.promo > img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 55%;
+  opacity: 0.5;
+}
+
+.promo > div:not(.note) {
+  position: relative;
+}
+
+.promo p {
+  color: #fff;
+}
+
+.promo small {
+  color: var(--orange);
+}
+
+.promo .note {
+  top: 20px;
+}
+
+.code {
+  border: 1px dashed #8a7b6e;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.why {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.why .hand {
+  width: 140px;
+}
+
+.feats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.f {
+  width: 130px;
+  text-align: center;
+}
+
+.f b {
+  display: block;
+  font-size: 13px;
+}
+
+.ic {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background: #fde6d3;
+  color: var(--orange);
+  font-size: 26px;
+}
+
+.app {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #fdf1e7;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.phone {
+  flex: none;
+  width: 110px;
+  height: 160px;
+  border: 5px solid #111;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.store {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #111;
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin: 0 6px 6px 0;
+}
+
+.store svg {
+  font-size: 20px;
+}
+
+.store b {
+  display: block;
+}
+
+.rev {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+}
+
+.av {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+
+/* ==========================================================================
+   7. Inner Pages & Footer
+   ========================================================================== */
+.sub-body h1 {
+  font-size: 40px;
+}
+
+.sec {
+  padding: 24px 0;
+}
+
+.pic {
+  height: 300px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.stat {
+  padding: 20px;
+  text-align: center;
+}
+
+.stat b {
+  display: block;
+  font-size: 28px;
+  color: var(--orange);
+}
+
+.contact {
+  display: grid;
+  gap: 12px;
+}
+
+.contact .btn {
+  justify-self: start;
+}
+
+.info {
+  display: grid;
+  gap: 12px;
+}
+
+.info div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+}
+
+.info svg {
+  font-size: 22px;
+  color: var(--orange);
+}
+
+.info b {
+  display: block;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--dark);
+  color: #e9e2da;
+  padding: 20px 32px;
+}
+
+
+/* ==========================================================================
+   8. Mobile Responsive
+   ========================================================================== */
+@media (max-width: 900px) {
+  .links,
+  .note {
+    display: none !important;
+  }
+
+  nav,
+  .wrap,
+  .hero-body,
+  .sub-body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .nav-r {
+    gap: 10px;
+  }
+
+  .nav-r .loc,
+  .nav-r > svg {
+    display: none;
+  }
+
+  .why {
+    display: block;
+  }
+}
+
+
+/* ==========================================================================
+   9. Show One Page at a Time (CSS-Only Routing)
+   ========================================================================== */
+.pg,
+body:has(.pg:target) #home:not(:target) {
+  display: none;
+}
+
+#home,
+.pg:target {
+  display: block;
+}
+/* ===== Fixed navbar ===== */
+.hero > nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  max-width: 1100px;
+  margin: 0 auto;
+  background: rgba(20, 17, 15, 0.95);
+  box-shadow: 0 4px 16px #0004;
+}
+
+.hero { padding-top: 72px; }
+
+/* ===== Featured Dishes slider ===== */
+.slide-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+label.rb {
+  cursor: pointer;
+  margin: 0;
+}
+
+label.rb:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+#s1:checked ~ .head .prev,
+#s2:checked ~ .head .next {
+  opacity: 0.35;
+}
+
+/* ឲ្យកាតនៅជួរតែមួយ កុំចុះក្រោម */
+#dishes {
+  flex-wrap: nowrap;
+  overflow: hidden;
+  padding: 6px 0 12px;
+}
+
+#dishes > .col {
+  flex: 0 0 25%;            /* កុំព្យូទ័រ៖ បង្ហាញ ៤ កាត */
+  transition: transform 0.4s ease;
+}
+
+@media (min-width: 901px) {
+  #s2:checked ~ #dishes > .col { transform: translateX(-100%); }
+}
+
+@media (max-width: 900px) {
+  label.rb { display: none; }              /* ទូរស័ព្ទ៖ អូសដោយម្រាមដៃ */
+  #dishes { overflow-x: auto; }
+  #dishes > .col { flex-basis: 50%; }      /* បង្ហាញ ២ កាត */
+}
+/* ===== Promo: រូបម្ហូបពេញផ្ទាំង ===== */
+.promo > img {
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  filter: brightness(0.55);   
+}
+
+/* ===== Menu filter ===== */
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips label { cursor: pointer; }
+.chips input:checked + .chip {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #fff;
+}
+
+#menu:has(#f-khmer:checked) .col:not(:has([alt^="Khmer"])),
+#menu:has(#f-pizza:checked) .col:not(:has([alt="Margherita Pizza"])),
+#menu:has(#f-burger:checked) .col:not(:has([alt="Crispy Chicken Burger"])),
+#menu:has(#f-chinese:checked) .col:not(:has([alt="Hakka Noodles"])),
+#menu:has(#f-desserts:checked) .col:not(:has([alt="Chocolate Lava Cake"], [alt="Red Velvet Slice"])),
+#menu:has(#f-beverages:checked) .col:not(:has([alt="Cold Coffee"])),
+#menu:has(#f-healthy:checked) .col:not(:has([alt="Veggie Buddha Bowl"])) {
+  display: none;
+}
+
+/* ===== New Footer ===== */
+footer.site-footer {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: #0b0a09;
+  padding: 48px 32px 110px;
+}
+
+.f-top {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+.f-about p { color: #9a928b; max-width: 260px; margin: 10px 0 16px; }
+.social { display: flex; gap: 14px; }
+
+.f-col { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.f-col h4 { font-size: 11px; letter-spacing: 2px; color: #7d756e; }
+
+.site-footer a:not(.brand):hover { color: var(--orange); }
+
+.f-bottom {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #2a2623;
+  color: #9a928b;
+}
+
+.f-big {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -35px;
+  text-align: center;
+  font-size: clamp(60px, 16vw, 180px);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  color: #ffffff0d;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .f-top { grid-template-columns: 1fr 1fr; }
+  .f-about { grid-column: 1 / -1; }
+}
+/* ===== Social logos ===== */
+.site-footer .social a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 20px;
+  color: #fff;
+  transition: transform 0.2s;
+}
+
+.social .fb { background: #1877f2; }
+.social .ig { background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5); }
+.social .tw { background: #000; border: 1px solid #444; }
+.social .tg { background: #29a9eb; }
+
+.site-footer .social a:hover {
+  color: #fff;
+  transform: translateY(-4px);
+}

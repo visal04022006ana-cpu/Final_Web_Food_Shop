@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TasteHub – Good Food Great Mood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="hat" viewBox="0 0 24 24"><path d="M6 14a4 4 0 0 1-1-7.7A5 5 0 0 1 12 3a5 5 0 0 1 7 3.3A4 4 0 0 1 18 14v6H6z"/><path d="M6 17h12"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+ <symbol id="cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/></symbol>
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .6-5.4 4.8L18.2 22 12 18l-6.2 4 1.6-7.6L2 9.6 9 9z"/></symbol>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+ <symbol id="r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+ <symbol id="bike" viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h5l3-8h3M9 9h3"/></symbol>
+ <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C5 9 10 4 20 4c0 10-5 15-15 15zM5 19l8-8"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+ <symbol id="apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.3 1.9-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9s-1.800-.8-3-.8C6.900 7.400 5.500 8.300 4.700 9.700c-1.700 2.900-.4 7.200 1.200 9.500.8 1.100 1.700 2.400 2.900 2.400 1.200 0 1.600-.8 3-.8s1.800.8 3 .7c1.300 0 2.100-1.100 2.800-2.300.9-1.300 1.200-2.500 1.300-2.600-.1 0-2.500-1-2.500-4zM14.200 5.700c.6-.8 1.100-1.800.9-2.900-.9 0-2 .6-2.700 1.400-.6.700-1.100 1.800-.9 2.800 1 .1 2-.5 2.700-1.300z"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z"/></symbol>
+ <symbol id="fb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M13 21v-8h3M13 13h-2m2 0V10a2 2 0 0 1 2-2h1"/></symbol>
+ <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".5"/></symbol>
+ <symbol id="yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></symbol>
+ <symbol id="tw" viewBox="0 0 24 24"><path d="M22 5.800a8 8 0 0 1-2.400.7 4 4 0 0 0 1.800-2.300 8 8 0 0 1-2.600 1 4 4 0 0 0-7 3.700A11.500 11.500 0 0 1 3.500 4.700a4 4 0 0 0 1.200 5.400 4 4 0 0 1-1.800-.5 4 4 0 0 0 3.200 4 4 4 0 0 1-1.800.1 4 4 0 0 0 3.800 2.800A8 8 0 0 1 2 18.200 11.500 11.500 0 0 0 8.300 20c7.500 0 11.700-6.300 11.500-12A8 8 0 0 0 22 5.800z"/></symbol>
+ <symbol id="in" viewBox="0 0 24 24"><path d="M6 9v11M6 4v.5M11 20v-7a3 3 0 0 1 6 0v7M11 9v11"/></symbol>
+</svg>
+
+<div class="page">
+<!-- ===== PAGE: home ===== -->
+<div class="pg" id="home">
+<header class="hero">
+  <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1400&q=80" alt="Chicken biryani in a dark bowl">
+  <nav>
+    <a class="brand" href="#home"><svg><use href="#hat"/></svg>Food<b>Shop</b></a>
+    <div class="links"><a class="on" href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#contact">Contact</a></div>
+    <div class="nav-r">
+      <svg width="20" height="20"><use href="#search"/></svg>
+      <span class="loc"><svg><use href="#pin"/></svg>Jaipur<svg><use href="#down"/></svg></span>
+      <span class="cart"><svg width="22" height="22"><use href="#cart"/></svg><i>2</i></span>
+      <a class="btn ghost" href="#">Login</a>
+      <a class="btn" href="#">Sign Up</a>
+    </div>
+  </nav>
+  <div class="hero-body">
+    <div class="eyebrow"><span class="o">DELICIOUS FOOD</span> FOR A BETTER YOU</div>
+    <h1>Good Food<br>Great <span class="o">Mood</span></h1>
+    <p>Fresh ingredients. Delicious flavors.<br>Delivered with love.</p>
+    <form class="search" onsubmit="return false">
+      <label><svg width="16" height="16"><use href="#search"/></svg><input placeholder="Search for dishes, restaurants..."></label>
+      <span class="loc"><svg><use href="#pin"/></svg>Jaipur<svg><use href="#down"/></svg></span>
+      <button class="btn">Find Food <svg><use href="#arr"/></svg></button>
+    </form>
+    <div class="pop">Popular: <span>Biryani</span><span>Pizza</span><span>Burger</span><span>Pasta</span><span>Sushi</span></div>
+  </div>
+  <div class="note hand">Good Food Happier Mood</div>
+</header>
+
+<main class="wrap">
+
+<!-- ===== CATEGORY STRIP ===== -->
+<div class="cats">
+  <a class="cat on" href="#"><span class="c"><svg width="24" height="24"><use href="#grid"/></svg></span>All</a>
+  <a class="cat" href="#"><span class="c"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=200&q=70" alt=""></span>Indian</a>
+  <a class="cat" href="#"><span class="c"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=200&q=70" alt=""></span>Pizza</a>
+  <a class="cat" href="#"><span class="c"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=200&q=70" alt=""></span>Burger</a>
+  <a class="cat" href="#"><span class="c"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=200&q=70" alt=""></span>Chinese</a>
+  <a class="cat" href="#"><span class="c"><img src="https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=200&q=70" alt=""></span>South Indian</a>
+  <a class="cat" href="#"><span class="c"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=200&q=70" alt=""></span>Desserts</a>
+  <a class="cat" href="#"><span class="c"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=200&q=70" alt=""></span>Beverages</a>
+  <a class="cat" href="#"><span class="c"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=200&q=70" alt=""></span>Healthy</a>
+</div>
+
+<!-- ===== FEATURED DISHES ===== -->
+<div class="head">
+  <div><h2>Featured Dishes</h2><p>Handpicked favorites just for you.</p></div>
+  <div class="ctl">View All <span class="rb"><svg><use href="#l"/></svg></span><span class="rb"><svg><use href="#r"/></svg></span></div>
+</div>
+<section class="grid">
+  <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=75" alt="Chicken Biryani"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+    <div class="in"><h3>Chicken Biryani</h3><p class="d">Aromatic &amp; flavorful</p><div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.8</b> (2.1k)</div>
+    <div class="buy"><strong>5$</strong><a class="btn" href="#">Add <svg width="12" height="12"><use href="#plus"/></svg></a></div></div></article>
+  <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=75" alt="Margherita Pizza"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+    <div class="in"><h3>Margherita Pizza</h3><p class="d">Classic delight</p><div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.6</b> (1.8k)</div>
+    <div class="buy"><strong>15$</strong><a class="btn" href="#">Add <svg width="12" height="12"><use href="#plus"/></svg></a></div></div></article>
+  <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=75" alt="Crispy Chicken Burger"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+    <div class="in"><h3>Crispy Chicken Burger</h3><p class="d">Juicy &amp; Crunchy</p><div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.5</b> (1.2k)</div>
+    <div class="buy"><strong>8$</strong><a class="btn" href="#">Add <svg width="12" height="12"><use href="#plus"/></svg></a></div></div></article>
+  <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=500&q=75" alt="Paneer Butter Masala"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+    <div class="in"><h3>Paneer Butter Masala</h3><p class="d">Rich &amp; Creamy</p><div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.7</b> (950)</div>
+    <div class="buy"><strong>13$</strong><a class="btn" href="#">Add <svg width="12" height="12"><use href="#plus"/></svg></a></div></div></article>
+  <article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=500&q=75" alt="Chocolate Lava Cake"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+    <div class="in"><h3>Chocolate Lava Cake</h3><p class="d">Heavenly Dessert</p><div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.9</b> (1.5k)</div>
+    <div class="buy"><strong>9$</strong><a class="btn" href="#">Add <svg width="12" height="12"><use href="#plus"/></svg></a></div></div></article>
+</section>
+
+<!-- ===== PROMO BANNER ===== -->
+<section class="promo">
+  <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=75" alt="Noodle bowl">
+  <div>
+    <small>Special Offer</small>
+    <h2>Flat <span class="o">30% OFF</span></h2>
+    <p>On Your First Order</p>
+    <div class="row">
+      <span class="code">Use Code <b>TASTE30</b> <svg width="14" height="14"><use href="#copy"/></svg></span>
+      <a class="btn" href="#">Order Now <svg width="14" height="14"><use href="#arr"/></svg></a>
+    </div>
+  </div>
+  <div class="note hand">Good Food Better Days</div>
+</section>
+
+<!-- ===== WHY CHOOSE ===== -->
+<section class="why">
+  <div>
+    <div class="head"><div><h2>Why Choose TasteHub?</h2><p>More than just food, we deliver happiness.</p></div></div>
+    <div class="feats">
+      <div class="f"><div class="ic t1"><svg><use href="#bike"/></svg></div><b>Fast Delivery</b>On time, every time</div>
+      <div class="f"><div class="ic t2"><svg><use href="#leaf"/></svg></div><b>Fresh Ingredients</b>Quality you can taste</div>
+      <div class="f"><div class="ic t3"><svg><use href="#hat"/></svg></div><b>Expert Chefs</b>Crafted with love</div>
+      <div class="f"><div class="ic t4"><svg><use href="#shield"/></svg></div><b>Safe &amp; Secure</b>Your safety, our priority</div>
+    </div>
+  </div>
+  <div class="hand">Good Food Good Life</div>
+</section>
+
+<!-- ===== APP + TESTIMONIALS ===== -->
+<section class="split">
+  <div class="app">
+    <div class="phone"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=300&q=70" alt="App preview"></div>
+    <div>
+      <h3>Delicious Food<br>At Your Fingertips</h3>
+      <p>Download our app and enjoy exclusive offers, faster ordering and more.</p>
+      <a class="store" href="#"><svg><use href="#apple"/></svg><span>Download on the<b>App Store</b></span></a><a class="store" href="#"><svg><use href="#play"/></svg><span>GET IT ON<b>Google Play</b></span></a>
+    </div>
+  </div>
+  <div class="say">
+    <h3>What Our Customers Say</h3>
+    <div class="rev">
+      <div class="av"><img src="data:image/webp;base64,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" alt="Rahul Sharma"></div>
+      <div><b>Rahul Sharma</b><div class="stars">★★★★★</div>“Amazing food quality and super fast delivery! TasteHub is now my go-to food app.”</div>
+      <div class="ctl"><span class="rb"><svg><use href="#l"/></svg></span><span class="rb"><svg><use href="#r"/></svg></span></div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<!-- ===== PAGE: menu ===== -->
+<div class="pg" id="menu">
+<header class="hero sub">
+<nav>
+    <a class="brand" href="#home"><svg><use href="#hat"/></svg>Taste<b>Hub</b></a>
+    <div class="links"><a href="#home">Home</a><a class="on" href="#menu">Menu</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#contact">Contact</a></div>
+    <div class="nav-r">
+      <svg width="20" height="20"><use href="#search"/></svg>
+      <span class="loc"><svg><use href="#pin"/></svg>Jaipur<svg><use href="#down"/></svg></span>
+      <span class="cart"><svg width="22" height="22"><use href="#cart"/></svg><i>2</i></span>
+      <a class="btn ghost" href="#">Login</a>
+      <a class="btn" href="#">Sign Up</a>
+    </div>
+  </nav>
+<div class="sub-body"><h1>Our Menu</h1><p>Fresh dishes from kitchens across Jaipur, ready when you are.</p></div>
+</header>
+<main class="wrap">
+<section class="sec"><div class="chips"><a class="chip on" href="#">All</a><a class="chip" href="#">Indian</a><a class="chip" href="#">Pizza</a><a class="chip" href="#">Burger</a><a class="chip" href="#">Chinese</a><a class="chip" href="#">South Indian</a><a class="chip" href="#">Desserts</a><a class="chip" href="#">Beverages</a><a class="chip" href="#">Healthy</a></div><div class="menu-grid"><article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=75" alt="Chicken Biryani"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+<div class="in"><h3>Chicken Biryani</h3><p class="d">Aromatic & flavorful</p><div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.8</b> (2.1k)</div>
+<div class="buy"><strong>10$</strong><a class="btn" href="#">Add <svg width="12" height="12"><use href="#plus"/></svg></a></div></div></article><article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=75" alt="Margherita Pizza"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+<div class="in"><h3>Margherita Pizza</h3><p class="d">Classic delight</p><div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.6</b> (1.8k)</div>
+<div class="buy"><strong>15$</strong><a class="btn" href="#">Add <svg width="12" height="12"><use href="#plus"/></svg></a></div></div></article><article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=75" alt="Crispy Chicken Burger"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+<div class="in"><h3>Crispy Chicken Burger</h3><p class="d">Juicy & Crunchy</p><div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.5</b> (1.2k)</div>
+<div class="buy"><strong>20$</strong><a class="btn" href="#">Add <svg width="12" height="12"><use href="#plus"/></svg></a></div></div></article><article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=500&q=75" alt="Paneer Butter Masala"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+<div class="in"><h3>Paneer Butter Masala</h3><p class="d">Rich & Creamy</p><div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.7</b> (950)</div>
+<div class="buy"><strong>25$</strong><a class="btn" href="#">Add <svg width="12" height="12"><use href="#plus"/></svg></a></div></div></article><article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=500&q=75" alt="Chocolate Lava Cake"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+<div class="in"><h3>Chocolate Lava Cake</h3><p class="d">Heavenly Dessert</p><div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.9</b> (1.5k)</div>
+<div class="buy"><strong>20$</strong><a class="btn" href="#">Add <svg width="12" height="12"><use href="#plus"/></svg></a></div></div></article><article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=75" alt="Veggie Buddha Bowl"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+<div class="in"><h3>Veggie Buddha Bowl</h3><p class="d">Fresh & Healthy</p><div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.4</b> (640)</div>
+<div class="buy"><strong>20$</strong><a class="btn" href="#">Add <svg width="12" height="12"><use href="#plus"/></svg></a></div></div></article><article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=75" alt="Hakka Noodles"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+<div class="in"><h3>Hakka Noodles</h3><p class="d">Wok-tossed Chinese</p><div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.5</b> (870)</div>
+<div class="buy"><strong>15$</strong><a class="btn" href="#">Add <svg width="12" height="12"><use href="#plus"/></svg></a></div></div></article><article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=500&q=75" alt="Masala Dosa"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+<div class="in"><h3>Masala Dosa</h3><p class="d">Crisp South Indian</p><div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.6</b> (1.1k)</div>
+<div class="buy"><strong>29$</strong><a class="btn" href="#">Add <svg width="12" height="12"><use href="#plus"/></svg></a></div></div></article><article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=500&q=75" alt="Cold Coffee"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+<div class="in"><h3>Cold Coffee</h3><p class="d">Chilled & Creamy</p><div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.3</b> (520)</div>
+<div class="buy"><strong>18$</strong><a class="btn" href="#">Add <svg width="12" height="12"><use href="#plus"/></svg></a></div></div></article><article class="card"><div class="ph"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=75" alt="Red Velvet Slice"><span class="heart"><svg><use href="#heart"/></svg></span></div>
+<div class="in"><h3>Red Velvet Slice</h3><p class="d">Soft & Sweet</p><div class="rate"><svg width="11" height="11"><use href="#star"/></svg><b>4.7</b> (730)</div>
+<div class="buy"><strong>13$</strong><a class="btn" href="#">Add <svg width="12" height="12"><use href="#plus"/></svg></a></div></div></article></div></section>
+</main>
+</div>
+<!-- ===== PAGE: about ===== -->
+<div class="pg" id="about">
+<header class="hero sub">
+<nav>
+    <a class="brand" href="#home"><svg><use href="#hat"/></svg>Taste<b>Hub</b></a>
+    <div class="links"><a href="#home">Home</a><a href="#menu">Menu</a><a class="on" href="#about">About</a><a href="#blog">Blog</a><a href="#contact">Contact</a></div>
+    <div class="nav-r">
+      <svg width="20" height="20"><use href="#search"/></svg>
+      <span class="loc"><svg><use href="#pin"/></svg>Jaipur<svg><use href="#down"/></svg></span>
+      <span class="cart"><svg width="22" height="22"><use href="#cart"/></svg><i>2</i></span>
+      <a class="btn ghost" href="#">Login</a>
+      <a class="btn" href="#">Sign Up</a>
+    </div>
+  </nav>
+<div class="sub-body"><h1>About TasteHub</h1><p>More than just food, we deliver happiness.</p></div>
+</header>
+<main class="wrap">
+<section class="sec"><div class="two"><div class="pic"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=75" alt="Our kitchen"></div>
+<div><h2>Food made with care, delivered on time</h2><p>TasteHub started with a simple idea: ordering food should feel as good as eating it. We partner with local kitchens and expert chefs, and use fresh ingredients every day.</p><p>Our riders are trained for safe, quick delivery so your meal arrives hot and exactly how it should taste.</p></div></div></section>
+<section class="sec"><div class="stats"><div class="stat"><b>500+</b><span>Partner kitchens</span></div><div class="stat"><b>2M+</b><span>Orders delivered</span></div><div class="stat"><b>4.8★</b><span>Average rating</span></div><div class="stat"><b>30 min</b><span>Typical delivery</span></div></div></section>
+<section class="sec"><h2>What we stand for</h2><div class="feats" style="justify-content:space-between;margin:0">
+<div class="f"><div class="ic t1"><svg><use href="#bike"/></svg></div><b>Fast Delivery</b>On time, every time</div>
+<div class="f"><div class="ic t2"><svg><use href="#leaf"/></svg></div><b>Fresh Ingredients</b>Quality you can taste</div>
+<div class="f"><div class="ic t3"><svg><use href="#hat"/></svg></div><b>Expert Chefs</b>Crafted with love</div>
+<div class="f"><div class="ic t4"><svg><use href="#shield"/></svg></div><b>Safe &amp; Secure</b>Your safety, our priority</div></div></section>
+</main>
+</div>
+<!-- ===== PAGE: blog ===== -->
+<div class="pg" id="blog">
+<header class="hero sub">
+<nav>
+    <a class="brand" href="#home"><svg><use href="#hat"/></svg>Taste<b>Hub</b></a>
+    <div class="links"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a class="on" href="#blog">Blog</a><a href="#contact">Contact</a></div>
+    <div class="nav-r">
+      <svg width="20" height="20"><use href="#search"/></svg>
+      <span class="loc"><svg><use href="#pin"/></svg>Jaipur<svg><use href="#down"/></svg></span>
+      <span class="cart"><svg width="22" height="22"><use href="#cart"/></svg><i>2</i></span>
+      <a class="btn ghost" href="#">Login</a>
+      <a class="btn" href="#">Sign Up</a>
+    </div>
+  </nav>
+<div class="sub-body"><h1>TasteHub Blog</h1><p>Recipes, kitchen stories and tips for a better mood.</p></div>
+</header>
+<main class="wrap">
+<section class="sec"><div class="grid g3"><article class="post"><div class="ph"><img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=500&q=75" alt=""></div><div class="in"><small>Recipes</small><h3>The secret behind a perfect dum biryani</h3><p>Layering, slow steam and saffron milk: our head chef explains why patience wins.</p></div></article><article class="post"><div class="ph"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=75" alt=""></div><div class="in"><small>Tips</small><h3>5 ways to reheat pizza without losing the crunch</h3><p>Skip the microwave. A hot pan and a lid bring back crisp crust and melty cheese.</p></div></article><article class="post"><div class="ph"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=75" alt=""></div><div class="in"><small>Stories</small><h3>Meet the chefs behind your Friday night burger</h3><p>A look at the kitchens, the sourcing and the people who cook your order.</p></div></article><article class="post"><div class="ph"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=75" alt=""></div><div class="in"><small>Healthy</small><h3>Build a balanced bowl in ten minutes</h3><p>Grains, greens, protein and a punchy dressing: a simple weekday formula.</p></div></article><article class="post"><div class="ph"><img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=500&q=75" alt=""></div><div class="in"><small>Dessert</small><h3>Why lava cakes need exactly 12 minutes</h3><p>Timing, temperature and a good dark chocolate make the molten centre.</p></div></article><article class="post"><div class="ph"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=75" alt=""></div><div class="in"><small>News</small><h3>Now delivering across more of Jaipur</h3><p>New neighbourhoods, faster routes and extended late-night hours.</p></div></article></div></section>
+</main>
+</div>
+<!-- ===== PAGE: contact ===== -->
+<div class="pg" id="contact">
+<header class="hero sub">
+<nav>
+    <a class="brand" href="#home"><svg><use href="#hat"/></svg>Taste<b>Hub</b></a>
+    <div class="links"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#about">About</a><a href="#blog">Blog</a><a class="on" href="#contact">Contact</a></div>
+    <div class="nav-r">
+      <svg width="20" height="20"><use href="#search"/></svg>
+      <span class="loc"><svg><use href="#pin"/></svg>Jaipur<svg><use href="#down"/></svg></span>
+      <span class="cart"><svg width="22" height="22"><use href="#cart"/></svg><i>2</i></span>
+      <a class="btn ghost" href="#">Login</a>
+      <a class="btn" href="#">Sign Up</a>
+    </div>
+  </nav>
+<div class="sub-body"><h1>Contact Us</h1><p>Questions, feedback or partnerships? We read every message.</p></div>
+</header>
+<main class="wrap">
+<section class="sec"><div class="two" style="align-items:start"><div><h2>Send us a message</h2>
+<form class="contact" action="#" method="post"><input type="text" placeholder="Your name" required><input type="email" placeholder="Email address" required>
+<select><option>Order support</option><option>Partnership</option><option>Feedback</option></select><textarea placeholder="How can we help?" required></textarea>
+<button class="btn" type="submit" style="justify-self:start">Send message <svg width="14" height="14"><use href="#arr"/></svg></button></form></div>
+<div class="info"><h2>Reach us</h2>
+<div><svg><use href="#pin"/></svg><span><b>Visit</b>12 MI Road, Jaipur, Rajasthan</span></div>
+<div><svg><use href="#cart"/></svg><span><b>Call</b>+91 98765 43210</span></div>
+<div><svg><use href="#search"/></svg><span><b>Email</b>hello@tastehub.example</span></div>
+<div><svg><use href="#bike"/></svg><span><b>Hours</b>Daily, 9 AM to midnight</span></div></div></div></section>
+</main>
+</div>
+<footer>
+  <a class="brand" href="#home"><svg><use href="#hat"/></svg>Food<b>Shop</b></a>
+  <span>© 2026 TasteHub. All rights reserved.</span>
+</footer>
+</div>
+</body>
+</html>
